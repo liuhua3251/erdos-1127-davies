@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1127: Davies's theorem on distinct-distance partitions of the plane under CH"
+  description: >-
+    A complete Lean 4 / Mathlib formalization, with no sorry and only the standard axioms
+    propext, Classical.choice and Quot.sound, of Davies's 1972 theorem recorded as
+    erdos_1127.variants.davies in google-deepmind/formal-conjectures: assuming the continuum
+    hypothesis (𝔠 = ℵ₁), Euclidean plane ℝ² can be partitioned into countably many sets each
+    having pairwise distinct distances. Following Davies (1972), the proof filters ℝ into an
+    ω₁-chain of countable square-root-closed subfields K α ⊆ ℝ (via iterated quadratic
+    closures in SqrtSubfield.lean), develops elementary K-rational line/circle intersection and
+    reflection geometry without algebraic closures (Geometry.lean), and constructs a coherent
+    transfinite coloring along M α = (K α)² avoiding repeated distances while keeping only finitely
+    many reflected same-color pairs across every K α-line (Coloring.lean), before transferring
+    the coloring to EuclideanSpace ℝ (Fin 2) (Main.lean).
+  authors:
+    - "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.LO", "math.MG"]
+  msc2020: ["03E50", "03E05", "52C10"]
+
+sources:
+  - title: "Partitioning the plane into denumerably many sets without repeated distances"
+    authors:
+      - "Roy O. Davies"
+    type: "article"
+    location: "Proc. Cambridge Philos. Soc. 72 (1972), 179–183"
+    relationship: "independently-proves"
+    note: >-
+      Proves that under the continuum hypothesis, ℝ² is a countable union of sets each having
+      pairwise distinct distances, the theorem recorded upstream as
+      Erdos1127.erdos_1127.variants.davies. The Lean proof follows Davies's ω₁-filtration,
+      quadratic-closure subfields, and reflection-pair finiteness invariant, written independently
+      for this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Partitioning Euclidean space"
+    authors:
+      - "Kenneth Kunen"
+    type: "article"
+    location: "Math. Proc. Cambridge Philos. Soc. 102 (1987), 379–383"
+    relationship: "background"
+    note: >-
+      Extends Davies's theorem under CH to ℝ^n for all finite dimensions n ≥ 2; gives background
+      for the general dimension formulation Decomposable n in Erdős Problem 1127.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 1127"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/1127"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1127"
+    relationship: "background"
+    note: >-
+      Records Erdős Problem 1127 on partitioning ℝ^n into countably many sets without repeated
+      distances and notes Davies (1972) for n = 2 and Kunen (1987) for all n ≥ 2 under CH.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1127.lean"
+    relationship: "builds-on"
+    note: >-
+      The advertised declaration Erdos1127.erdos_1127.variants.davies (together with
+      PairwiseDistinctDistances and Erdos1127.Decomposable) is copied verbatim in name and type
+      from FormalConjectures/ErdosProblems/1127.lean and
+      FormalConjecturesForMathlib/Geometry/Metric.lean, where it appears as research solved with
+      sorry.
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: >-
+      An unregistered Lean development found during the prior-work search containing a proof under
+      CH using its own HasDistinctPairDistances formulation; not consulted or reused here.
+  - id: "https://github.com/rjwalters/lean-genius"
+    relationship: "independent"
+    note: >-
+      The lean-genius aggregator states Davies's theorem as an axiom (davies_theorem) without a
+      proof; found during the prior-work search and not used.
+
+status:
+  scope: >-
+    Proves Erdos1127.erdos_1127.variants.davies verbatim as recorded in formal-conjectures,
+    with zero sorry and only standard axioms. Higher-dimensional Kunen extensions (n ≥ 3) and
+    independence results without CH are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos1127.erdos_1127.variants.davies"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted Lean 4 / Mathlib development compiling serially under a single-process file
+        lock with palomar-kit verification (init, check --full, typeof), under maintainer direction.
+      cost:
+        wall_time: "part of one working session on 2026-12-14"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac with 8 GB of memory"
+      prompting_notes: >-
+        Maintainer directed formalizing Davies (1972) via elementary iterated quadratic-closure
+        subfields (SqrtSubfield) and K-rational bisector/circle geometry (Geometry) to avoid
+        heavy polynomial/algebraic-closure dependencies, then running Palomar multi-kernel checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    AI-assisted formalization under human direction. Verified with lake --wfail build, #print
+    axioms, pp.all declaration equality between Challenge and Solution, lake comparator (Lean,
+    NanoDa, and con-ron kernels), and type_of% compatibility against formal-conjectures.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean preserves PairwiseDistinctDistances, Erdos1127.Decomposable, and
+    Erdos1127.erdos_1127.variants.davies verbatim in namespace, name, universe, and type from
+    formal-conjectures; only upstream @[category]/@[AMS] attributes and upstream doc/comment
+    extras not affecting types are omitted.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Self-assessed. Statement verified verbatim against FormalConjectures/ErdosProblems/1127.lean
+    and checked via type_of% and palomar-kit check --full --no-sandbox (Lean, NanoDa, con-ron).
+    No independent human referee has reviewed the formalization yet.
+
+alignment:
+  namespace: "Erdos1127"
+  statements:
+    - source: "Davies (1972); formal-conjectures ErdosProblems/1127.lean"
+      lean: "Erdos1127.erdos_1127.variants.davies"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Assuming 𝔠 = ℵ₁, EuclideanSpace ℝ (Fin 2) admits a countable partition into sets each
+        having pairwise distinct distances.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (Cardinals, Ordinals, Subfield, and PiL2 EuclideanSpace).
+  The theorem statement is taken from Google DeepMind's formal-conjectures repository
+  (Apache-2.0), and the repository structure follows the Palomar Registry template (Apache-2.0).
