@@ -7,14 +7,22 @@ project:
     A complete Lean 4 / Mathlib formalization, with no sorry and only the standard axioms
     propext, Classical.choice and Quot.sound, of Davies's 1972 theorem recorded as
     erdos_1127.variants.davies in google-deepmind/formal-conjectures: assuming the continuum
-    hypothesis (𝔠 = ℵ₁), Euclidean plane ℝ² can be partitioned into countably many sets each
+    hypothesis (𝔠 = ℵ₁), the Euclidean plane ℝ² can be partitioned into countably many sets each
     having pairwise distinct distances. Following Davies (1972), the proof filters ℝ into an
     ω₁-chain of countable square-root-closed subfields K α ⊆ ℝ (via iterated quadratic
     closures in SqrtSubfield.lean), develops elementary K-rational line/circle intersection and
     reflection geometry without algebraic closures (Geometry.lean), and constructs a coherent
-    transfinite coloring along M α = (K α)² avoiding repeated distances while keeping only finitely
-    many reflected same-color pairs across every K α-line (Coloring.lean), before transferring
-    the coloring to EuclideanSpace ℝ (Fin 2) (Main.lean).
+    transfinite coloring along M α = (K α)² (Coloring.lean), transferred to
+    EuclideanSpace ℝ (Fin 2) (Main.lean). At successor step α + 1, because K α is quadratically
+    closed, each new point p ∈ M (α + 1) \ M α lies on at most one K α-circle up to center and at
+    most one K α-line. Enumerating new points p_m and new K (α + 1)-lines L_j into ℕ, p_m avoids
+    all earlier layer colors (making the new layer injective), the color of its unique K α-circle
+    center (preventing equal distances with 3 points in M α), the finite reflected-color set
+    ReflColors (M α) L χ on its unique K α-line L (preventing equal distances from p_m to 2
+    same-color points in M α on their bisector L), and χ(L_j.reflect p_m) for j < m when
+    L_j.reflect p_m ∈ M α (bounding mixed same-color reflected pairs across L_j to m ≤ j). Every
+    K α-line preserves M α and keeps ReflColors unchanged on M (α + 1), so at each limit ordinal
+    o < ω₁ every K o-line descends to an earlier stage γ < o with unchanged finite ReflColors.
   authors:
     - "liuhua (GitHub: liuhua3251)"
   license: "Apache-2.0"
@@ -31,13 +39,13 @@ sources:
       - "Roy O. Davies"
     type: "article"
     location: "Proc. Cambridge Philos. Soc. 72 (1972), 179–183"
-    relationship: "independently-proves"
+    relationship: "formalizes"
     note: >-
       Proves that under the continuum hypothesis, ℝ² is a countable union of sets each having
       pairwise distinct distances, the theorem recorded upstream as
-      Erdos1127.erdos_1127.variants.davies. The Lean proof follows Davies's ω₁-filtration,
-      quadratic-closure subfields, and reflection-pair finiteness invariant, written independently
-      for this formalization.
+      Erdos1127.erdos_1127.variants.davies. The Lean proof formalizes Davies's ω₁-filtration,
+      quadratic-closure subfields, and reflection-pair finiteness invariant, with the Lean
+      implementation written independently for this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Partitioning Euclidean space"
